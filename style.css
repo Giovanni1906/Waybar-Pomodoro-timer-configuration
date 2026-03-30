@@ -1,0 +1,120 @@
+* {
+    /* Mantenemos tu fuente, asegurando que los iconos carguen */
+    font-family: "JetBrainsMono Nerd Font", FontAwesome, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    color: #cba6f7; /* Forzamos el morado de tu setup */
+
+}
+
+/* Fondo principal totalmente transparente */
+window#waybar {
+    /* Eliminamos cualquier color previo */
+    background-color: rgba(0, 0, 0, 0);
+    color: #cba6f7;
+    border: none;    
+}
+
+/* Configuración de los "botones" o módulos */
+#workspaces button,
+#clock,
+#custom-media,
+#battery,
+#keyboard-state,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#backlight,
+#network,
+#pulseaudio,
+#wireplumber,
+#tray,
+#mode,
+#idle_inhibitor,
+#scratchpad,
+#language,
+#custom-power,
+#custom-pomo,
+#window {
+    padding: 0 10px;
+    margin: 4px 3px;
+    /* Efecto de cristal: fondo oscuro muy transparente y borde morado */
+    border-radius: 8px;
+    /* Color de texto e iconos unificado en morado */
+    color: #cba6f7; 
+    transition: all 0.3s ease;
+}
+
+/* Especial para los workspaces */
+#workspaces button,
+#clock,
+#custom-media,
+#battery,
+#keyboard-state,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#backlight,
+#network,
+#pulseaudio,
+#wireplumber,
+#tray,
+#mode,
+#idle_inhibitor,
+#scratchpad,
+#language,
+#custom-power,
+#custom-pomo,
+#window{
+    background: rgba(19,62,124, 1);
+    opacity: 0.7;
+    border: 1px solid transparent;
+    margin: 2px;
+    color: #cba6f7;
+}
+
+#workspaces button.focused,
+#custom-media.focused,
+#pulseaudio:focused, 
+#clock:focused, 
+#network:focused, 
+#idle_inhibitor:focused, 
+#custom-pomo:focused,
+#custom-power:focused {
+    background-color: rgba(19,62,124, 0.2);
+    border: 1px solid #cba6f7;
+    color: #cba6f7;
+}
+
+#workspaces button.urgent {
+    background-color: #f38ba8;
+    color: #cba6f7;
+}
+
+#workspaces button:hover,
+#custom-media:hover,
+#pulseaudio:hover, 
+#clock:hover, 
+#network:hover, 
+#idle_inhibitor:hover, 
+#custom-pomo:hover,
+#custom-power:hover {
+    background: rgba(19,62,124, 0.1);
+    box-shadow: none;
+    border: 1px solid rgba(19,62,124, 0.8);
+}
+
+#custom-pomo.work {
+    color: #cba6f7; /* Tu morado favorito */
+}
+
+#custom-pomo.break {
+    color: #a6e3a1; /* Un verde suave para el relax */
+}
+
+#custom-pomo.idle {
+    color: #6c7086; /* Gris cuando está apagado */
+}
