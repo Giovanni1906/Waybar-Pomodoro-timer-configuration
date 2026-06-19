@@ -1,82 +1,56 @@
+/* ==========================================================================
+   VARIABLES DE COLOR (Cambia el color aquí y se aplicará a toda la barra)
+   ========================================================================== */
+@define-color texto_principal #3399cc;  /* Tu morado favorito */
+@define-color fondo_total     rgba(0, 0, 0, 0) ;
+@define-color fondo_modulos   rgba(19, 62, 124, 0.7);   /* El azul/oscuro base */
+@define-color borde_hover     rgba(19, 62, 124, 0.2);
+@define-color fondo_focus     rgba(19, 62, 124, 0.2);
+@define-color urgente         #f38ba8;  /* Rojo/Rosa para alertas */
+@define-color pomo_break      #a6e3a1;  /* Verde para el break */
+@define-color pomo_idle       #6c7086;  /* Gris para inactivo */
+
+/* ==========================================================================
+   ESTILOS GENERALES
+   ========================================================================== */
 * {
-    /* Mantenemos tu fuente, asegurando que los iconos carguen */
     font-family: "JetBrainsMono Nerd Font", FontAwesome, Roboto, Helvetica, Arial, sans-serif;
     font-size: 13px;
     border: none;
     border-radius: 0;
-    color: #cba6f7; /* Forzamos el morado de tu setup */
-
+    color: @texto_principal;
+    margin: 2px 10px 2px 10px;
 }
 
 /* Fondo principal totalmente transparente */
 window#waybar {
-    /* Eliminamos cualquier color previo */
-    background-color: rgba(0, 0, 0, 0);
-    color: #cba6f7;
+    background-color: @fondo_total;
+    color: @texto_principal;
     border: none;    
 }
 
-/* Configuración de los "botones" o módulos */
-#workspaces button,
-#clock,
-#custom-media,
-#battery,
-#keyboard-state,
-#cpu,
-#memory,
-#disk,
-#temperature,
-#backlight,
-#network,
-#pulseaudio,
-#wireplumber,
-#tray,
-#mode,
-#idle_inhibitor,
-#scratchpad,
-#language,
-#custom-power,
-#custom-pomo,
-#window {
-    padding: 0 10px;
-    margin: 4px 3px;
-    /* Efecto de cristal: fondo oscuro muy transparente y borde morado */
+/* Configuración unificada para TODOS los módulos individuales.
+   Usamos las clases internas de Waybar para no tener que escribir 
+   la lista enorme de #clock, #battery, #cpu, etc.
+*/
+.modules-center > widget,
+.modules-right > widget,
+.modules-left > widget{
+    margin: 2px 5px;
+    padding: 0 5px;
     border-radius: 8px;
-    /* Color de texto e iconos unificado en morado */
-    color: #cba6f7; 
+    background: @fondo_modulos;
+    border: 1px solid transparent;
+    color: @texto_principal; 
     transition: all 0.3s ease;
 }
 
-/* Especial para los workspaces */
-#workspaces button,
-#clock,
-#custom-media,
-#battery,
-#keyboard-state,
-#cpu,
-#memory,
-#disk,
-#temperature,
-#backlight,
-#network,
-#pulseaudio,
-#wireplumber,
-#tray,
-#mode,
-#idle_inhibitor,
-#scratchpad,
-#language,
-#custom-power,
-#custom-pomo,
-#window{
-    background: rgba(19,62,124, 1);
-    opacity: 0.7;
-    border: 1px solid transparent;
-    margin: 2px;
-    color: #cba6f7;
-}
 
-#workspaces button.focused,
+/* ==========================================================================
+   ESTADOS (FOCUSED, HOVER, URGENT)
+   ========================================================================== */
+
+/* Cuando tienen el foco o están activos */
 #custom-media.focused,
 #pulseaudio:focused, 
 #clock:focused, 
@@ -84,37 +58,50 @@ window#waybar {
 #idle_inhibitor:focused, 
 #custom-pomo:focused,
 #custom-power:focused {
-    background-color: rgba(19,62,124, 0.2);
-    border: 1px solid #cba6f7;
-    color: #cba6f7;
+    background-color: @fondo_focus;
+    border: 1px solid @texto_principal;
+    color: @texto_principal;
 }
 
+/* Estado urgente (ej. batería baja o workspace con alertas) */
 #workspaces button.urgent {
-    background-color: #f38ba8;
-    color: #cba6f7;
+    background-color: @urgente;
+    color: @texto_principal;
 }
 
-#workspaces button:hover,
-#custom-media:hover,
-#pulseaudio:hover, 
-#clock:hover, 
-#network:hover, 
-#idle_inhibitor:hover, 
-#custom-pomo:hover,
-#custom-power:hover {
-    background: rgba(19,62,124, 0.1);
+/* Efecto Hover (pasar el mouse por encima) */
+.modules-left > widget:hover,
+.modules-center > widget:hover,
+.modules-right > widget:hover{
+    background: rgba(0, 0, 0, 0);    
     box-shadow: none;
-    border: 1px solid rgba(19,62,124, 0.8);
+    background-color: rgba(0, 0, 0, 0);
+    border: 1px solid @borde_hover;
 }
 
+/* ==========================================================================
+   MÓDULOS ESPECIALES (POMODORO)
+   ========================================================================== */
 #custom-pomo.work {
-    color: #cba6f7; /* Tu morado favorito */
+    color: @texto_principal;
 }
 
 #custom-pomo.break {
-    color: #a6e3a1; /* Un verde suave para el relax */
+    color: @pomo_break;
 }
 
 #custom-pomo.idle {
-    color: #6c7086; /* Gris cuando está apagado */
+    color: @pomo_idle;
+}
+
+
+/* ==========================================================================
+   CONFIGURACIÓN EXCLUSIVA DE LOS NÚMEROS (Workspaces)
+   ========================================================================== */
+/* Define aquí el estilo único que quieres para tus números desde cero */
+#workspaces button {
+    background: transparent; /* Quita el fondo azul por completo */
+    color: transparent;          /* Cambia el color del número si quieres */
+    padding: 0px;
+    margin: 0px -15px;
 }
